@@ -600,6 +600,10 @@ using BacnetServerActivityListener = void (*)(void* context,
 
 class BacnetServer {
 public:
+  // Call from the server owner task after a committed object-list change.
+  void setDatabaseRevision(uint32_t revision) { device_.databaseRevision = revision; }
+  uint32_t getDatabaseRevision() const { return device_.databaseRevision; }
+
   static constexpr uint16_t kDefaultPort = 47808;
   static constexpr uint8_t kRejectReasonUnrecognizedService = 9;
   static constexpr size_t kMaxDatagramSize = 1476;
